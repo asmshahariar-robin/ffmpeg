@@ -1,0 +1,11 @@
+After setup all Environment 
+
+//For Download Video:
+yt-dlp -f "bestvideo+bestaudio/best" -o "video.%(ext)s" "https://www.youtube.com/watch?v=bl60kMYKkUs"
+
+//Convert to MP4:
+ffmpeg -i video.* -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 160k -movflags +faststart output.mp4
+
+//25 fps Frame Export:
+mkdir -p frames
+ffmpeg -i output.mp4 -vf fps=25 frames/frame_%06d.png
